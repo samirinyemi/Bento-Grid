@@ -3,7 +3,7 @@
 
 import { FORMATS, metrics, cellRect, mulberry32 } from './layout.js';
 
-export const FONT = 'Outfit';
+export const FONT = 'Sora';
 
 export const COLOURS = ['#E9E9E6', '#F4F4F2', '#141414', '#E4FF3A', '#F3E97C', '#F2A23C', '#5F7D8E', '#B9A48F'];
 export const BOX_COLOURS = ['#141414', '#F4F4F2', '#E4FF3A', '#F3E97C', '#F2A23C', '#5F7D8E'];
@@ -185,7 +185,7 @@ export function fitNumber(value, label, w, h) {
   let labelSize = 0;
   if (label) labelSize = Math.max(14, Math.min(Math.min(w, h) * 0.085, 52, fitWidth(ctx, label, 400, availW)));
   const room = availH - (label ? labelSize * 1.5 : 0);
-  const numSize = Math.max(16, Math.min(fitWidth(ctx, value, 300, availW), room / 0.78));
+  const numSize = Math.max(16, Math.min(fitWidth(ctx, value, 400, availW), room / 0.78));
   return { pad, labelSize, numSize };
 }
 
@@ -222,7 +222,7 @@ export function drawTextBox(ctx, data, w, h, { placeholder = false } = {}) {
     ctx.fillText(label, pad, labelBase);
     ctx.globalAlpha = 1;
   }
-  ctx.font = font(300, numSize);
+  ctx.font = font(400, numSize);
   const numBase = label ? labelBase - labelSize * 1.45 : h - pad;
   ctx.fillText(value, pad - numSize * 0.04, numBase);
 }

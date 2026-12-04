@@ -1,7 +1,7 @@
 // A sample set of "work", drawn in the browser. Six pieces in different
 // shapes so the layout has tall, wide and square pictures to place.
 
-const F = 'Outfit, sans-serif';
+const F = 'Sora, sans-serif';
 
 function make(w, h, draw) {
   const c = document.createElement('canvas');
@@ -31,7 +31,7 @@ const pieces = [
     g.arc(w * 0.78, h * 0.3, w * 0.22, 0, Math.PI * 2);
     g.fill();
     g.fillStyle = '#F4F4F2';
-    g.font = `300 ${w * 0.15}px ${F}`;
+    g.font = `400 ${w * 0.15}px ${F}`;
     ['Form', 'follows', 'feeling'].forEach((t, i) => g.fillText(t, w * 0.08, h * 0.68 + i * w * 0.155));
     g.font = `400 ${w * 0.03}px ${F}`;
     g.fillStyle = '#A6A6A3';
@@ -51,7 +51,7 @@ const pieces = [
     rr(g, p, h * 0.16, w - p * 2, h * 0.3, w * 0.08);
     g.fill();
     g.fillStyle = '#151A00';
-    g.font = `300 ${w * 0.26}px ${F}`;
+    g.font = `400 ${w * 0.26}px ${F}`;
     g.fillText('86%', p * 1.8, h * 0.4);
     g.font = `400 ${w * 0.045}px ${F}`;
     g.fillText('Focus this week', p * 1.8, h * 0.22);
@@ -61,7 +61,7 @@ const pieces = [
       rr(g, p + i * (cw + p), h * 0.49, cw, h * 0.2, w * 0.07);
       g.fill();
       g.fillStyle = ink;
-      g.font = `300 ${w * 0.15}px ${F}`;
+      g.font = `400 ${w * 0.15}px ${F}`;
       g.fillText(n, p * 1.7 + i * (cw + p), h * 0.62);
       g.font = `400 ${w * 0.04}px ${F}`;
       g.fillText(l, p * 1.7 + i * (cw + p), h * 0.665);
@@ -86,7 +86,7 @@ const pieces = [
     g.fillStyle = '#F4F4F2';
     g.font = `400 ${h * 0.22}px ${F}`;
     g.fillText('Northwind', w * 0.08, h * 0.58);
-    g.font = `300 ${h * 0.05}px ${F}`;
+    g.font = `400 ${h * 0.05}px ${F}`;
     g.fillText('Sailing gear, made to last', w * 0.085, h * 0.7);
     g.fillStyle = '#E4FF3A';
     g.beginPath();
@@ -101,7 +101,7 @@ const pieces = [
     g.fillStyle = '#F3E97C';
     g.fillRect(0, 0, w, h);
     g.fillStyle = '#141414';
-    g.font = `300 ${w * 0.55}px ${F}`;
+    g.font = `400 ${w * 0.55}px ${F}`;
     g.fillText('Aa', w * 0.06, h * 0.62);
     g.font = `400 ${w * 0.04}px ${F}`;
     g.fillText('ABCDEFGHIJKLM', w * 0.08, h * 0.8);
@@ -147,7 +147,7 @@ const pieces = [
     g.textAlign = 'center';
     g.font = `400 ${w * 0.035}px ${F}`;
     g.fillText('Small batch', w / 2, h * 0.34);
-    g.font = `300 ${w * 0.13}px ${F}`;
+    g.font = `400 ${w * 0.13}px ${F}`;
     g.fillText('Coffee', w / 2, h * 0.5);
     g.font = `400 ${w * 0.03}px ${F}`;
     g.fillText('Roasted on Mondays', w / 2, h * 0.68);
@@ -164,7 +164,7 @@ const sizes = [
 ];
 
 export async function makeSamples() {
-  await document.fonts.load(`300 40px Outfit`);
-  await document.fonts.load(`400 40px Outfit`);
+  await document.fonts.load(`400 40px Sora`);
+  await document.fonts.load(`600 40px Sora`);
   return Promise.all(pieces.map((draw, i) => make(sizes[i][0], sizes[i][1], draw)));
 }

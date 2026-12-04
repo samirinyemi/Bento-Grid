@@ -43,7 +43,7 @@ Designers, makers and small businesses who want to show several pieces of their 
 
 - **Web address:** `https://makebento.vercel.app` (used for the share preview tags). Code: `github.com/samirinyemi/Bento-Grid` (public); every push to `main` deploys to Vercel project `bento-grid`.
 - **Title and number boxes:** both on by default, and each can be switched off; the grid refills the space. The number starts as the count of media in the grid until a number is typed.
-- **The look:** Option A, the studio panel: layouts on the left, your picture in the middle, settings on the right in tabs (Pictures, Words, Style, Motion), the four sizes and Download in the top bar. On narrower screens the layouts become a strip above the picture; on a phone, settings sit under the picture. Follow `DESIGN.md` for every colour, type size, component and motion.
+- **The look:** the option A layout (layouts on the left, your picture in the middle, settings on the right in tabs: Pictures, Words, Style, Motion; the four sizes and Download in the top bar), styled with the **My Brand** glass system. Tokens are in `design-tokens.css`, loaded once before `styles.css`; `DESIGN.md` says how Bento uses them. Light by default, dark with the device. Laid on the 12-column grid: at most 1200px wide, centred; layouts become a strip below 1024px; everything stacks below 768px.
 - **Resizing:** drag a selected box's edges; edges snap to a fine grid (thirds of a cell), and the whole shared line moves so there are never holes.
 - **Video size:** videos export at the standard size (1080 × 1350 for 4:5), not twice the size, so recording stays smooth.
 
@@ -63,6 +63,6 @@ Every change to this app follows these rules.
 4. **Lucide icons** for every icon.
 5. **No scroll bars anywhere.** Hide every scroll bar; scrolling still works.
 6. **Share preview.** The page has a title, a short description and a preview picture for when the link is shared.
-7. **A real product, not a template.** Use the `frontend-design` and `fable-micro-interactions` skills for any visual or interaction work.
+7. **Use the My Brand design system.** Every colour, font, size, space, corner, shadow and timing comes from `design-tokens.css` by name; never write a hex colour, a px font size or a shadow by hand. Follow `DESIGN.md`. Anything tappable is at least 44px. Use the `frontend-design` and `fable-micro-interactions` skills for any visual or interaction work.
 8. **Respect reduced motion.** Anything that moves in the app has a still version for devices set to reduce motion. (Motion the user chooses for their exported video is theirs.)
 9. **Never add** sign-in or a server database.

@@ -1001,7 +1001,7 @@ function done() {
 async function fontsReady() {
   try {
     await Promise.race([
-      Promise.all([document.fonts.load('300 40px Outfit'), document.fonts.load('400 40px Outfit')]),
+      Promise.all([document.fonts.load('400 40px Sora'), document.fonts.load('600 40px Sora')]),
       new Promise((r) => setTimeout(r, 1500)),
     ]);
   } catch {
@@ -1444,7 +1444,7 @@ function swatchSet(container, colours, get, set, label) {
     b.className = 'swatch';
     b.setAttribute('role', 'radio');
     b.dataset.value = c;
-    b.style.background = c;
+    b.style.backgroundColor = c;
     b.setAttribute('aria-label', `${label} ${c}`);
     b.addEventListener('click', () => set(c));
     container.append(b);
@@ -1471,9 +1471,13 @@ function swatchSet(container, colours, get, set, label) {
     }
     custom.setAttribute('aria-checked', String(!matched));
     if (!matched) {
-      custom.style.background = v;
+      custom.style.backgroundColor = v;
+      custom.style.backgroundImage = 'none';
       input.value = v.length === 7 ? v.toLowerCase() : '#000000';
-    } else custom.style.background = '';
+    } else {
+      custom.style.backgroundColor = '';
+      custom.style.backgroundImage = '';
+    }
   };
   sync();
   return sync;
