@@ -41,7 +41,7 @@ Designers, makers and small businesses who want to show several pieces of their 
 
 ## Decisions so far
 
-- **Web address:** `https://bento-grid-teal-iota.vercel.app` (used for the share preview tags). Code: `github.com/samirinyemi/Bento-Grid` (public); every push to `main` deploys to Vercel project `bento-grid`.
+- **Web address:** `https://makebento.vercel.app` (used for the share preview tags). Code: `github.com/samirinyemi/Bento-Grid` (public); every push to `main` deploys to Vercel project `bento-grid`.
 - **Title and number boxes:** both on by default, and each can be switched off; the grid refills the space. The number starts as the count of media in the grid until a number is typed.
 - **The look:** Option A, the studio panel: layouts on the left, your picture in the middle, settings on the right in tabs (Pictures, Words, Style, Motion), the four sizes and Download in the top bar. On narrower screens the layouts become a strip above the picture; on a phone, settings sit under the picture. Follow `DESIGN.md` for every colour, type size, component and motion.
 - **Resizing:** drag a selected box's edges; edges snap to a fine grid (thirds of a cell), and the whole shared line moves so there are never holes.
