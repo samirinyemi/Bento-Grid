@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bento: turn your pictures into a bento grid</title>
+  <meta name="description" content="Drop your pictures, shuffle a bento grid until it looks right, add a title and a number, and download a sharp PNG or a short video for a post or a slide. Your pictures never leave your browser.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="canonical" href="https://bento-grid.vercel.app/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bento">
+  <meta property="og:url" content="https://bento-grid.vercel.app/">
+  <meta property="og:title" content="Bento: turn your pictures into a bento grid">
+  <meta property="og:description" content="Drop your pictures, shuffle until it looks right, add a title and a number, and download a sharp PNG for a post or a slide.">
+  <meta property="og:image" content="https://bento-grid.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A bento grid of design work on a lime background, with the word Bento.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bento: turn your pictures into a bento grid">
+  <meta name="twitter:description" content="Drop your pictures, shuffle until it looks right, add a title and a number, and download a sharp PNG.">
+  <meta name="twitter:image" content="https://bento-grid.vercel.app/og.png">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="bar">
+      <div class="brand" aria-label="Bento">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Bento</span>
+      </div>
+
+      <div class="seg sizes" id="sizes" role="radiogroup" aria-label="Size">
+        <span class="seg-thumb" aria-hidden="true"></span>
+        <button type="button" role="radio" data-value="1:1" aria-checked="false" title="Square post, 1080 × 1080">1:1</button>
+        <button type="button" role="radio" data-value="4:5" aria-checked="true" title="Portrait post, 1080 × 1350">4:5</button>
+        <button type="button" role="radio" data-value="9:16" aria-checked="false" title="Story, 1080 × 1920">9:16</button>
+        <button type="button" role="radio" data-value="16:9" aria-checked="false" title="Slide, 1920 × 1080">16:9</button>
+      </div>
+
+      <div class="split" id="split">
+        <button type="button" class="btn btn-primary btn-download" id="download">
+          <span class="face face-idle"><i data-lucide="download"></i><span>Download <span class="hide-sm" id="dlKind">PNG</span></span></span>
+          <span class="face face-busy" aria-hidden="true"><span class="spinner"></span><span id="busyText">Making</span></span>
+          <span class="face face-done" aria-hidden="true"><svg class="tick" viewBox="0 0 24 24" width="20" height="20"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Saved</span></span>
+        </button>
+        <button type="button" class="btn btn-primary btn-split" id="dlMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="dlMenu" aria-label="Choose download type"><i data-lucide="chevron-down"></i></button>
+        <div class="menu" id="dlMenu" role="menu" hidden>
+          <button type="button" role="menuitemradio" data-kind="png" aria-checked="true">
+            <i data-lucide="image"></i><span class="menu-label">Picture (PNG)<span class="menu-detail mono" id="pngDetail">2160 × 2700</span></span><i data-lucide="check" class="menu-check"></i>
+          </button>
+          <button type="button" role="menuitemradio" data-kind="video" aria-checked="false">
+            <i data-lucide="clapperboard"></i><span class="menu-label">Video<span class="menu-detail mono" id="videoDetail">1080 × 1350, 8 s</span></span><i data-lucide="check" class="menu-check"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="work">
+      <nav class="layouts" aria-label="Layouts">
+        <h2 class="layouts-title">Layouts</h2>
+        <div class="layout-list" id="layoutList" role="radiogroup" aria-label="Layouts"></div>
+      </nav>
+
+      <section class="stage-panel" aria-label="Your bento">
+        <div class="stage-area" id="stageArea">
+          <div class="stage-frame" id="stageFrame">
+            <div class="stage" id="stage">
+              <canvas class="stage-bg" id="bgCanvas" aria-hidden="true"></canvas>
+            </div>
+          </div>
+
+          <div class="boxbar" id="boxbar" role="toolbar" aria-label="Selected box" hidden>
+            <span class="boxbar-group" aria-label="Width">
+              <button type="button" data-op="w-" aria-label="Narrower" title="Narrower"><i data-lucide="minus"></i></button>
+              <span class="boxbar-label" aria-hidden="true"><i data-lucide="move-horizontal"></i></span>
+              <button type="button" data-op="w+" aria-label="Wider" title="Wider"><i data-lucide="plus"></i></button>
+            </span>
+            <span class="boxbar-group" aria-label="Height">
+              <button type="button" data-op="h-" aria-label="Shorter" title="Shorter"><i data-lucide="minus"></i></button>
+              <span class="boxbar-label" aria-hidden="true"><i data-lucide="move-vertical"></i></span>
+              <button type="button" data-op="h+" aria-label="Taller" title="Taller"><i data-lucide="plus"></i></button>
+            </span>
+            <span class="boxbar-group">
+              <button type="button" data-op="words" aria-label="Edit words" title="Edit words" hidden><i data-lucide="type"></i></button>
+              <button type="button" data-op="swap" aria-label="Swap with another box" title="Swap with another box"><i data-lucide="arrow-left-right"></i></button>
+              <button type="button" data-op="remove" class="boxbar-remove" aria-label="Remove from grid" title="Remove from grid"><i data-lucide="trash-2"></i></button>
+            </span>
+          </div>
+
+          <canvas class="motion-canvas" id="motionCanvas" aria-hidden="true" hidden></canvas>
+
+          <div class="empty" id="empty" hidden>
+            <div class="empty-card">
+              <span class="empty-icon" aria-hidden="true"><i data-lucide="image-plus"></i></span>
+              <h1 id="emptyTitle">Drop your pictures here</h1>
+              <p id="emptyText">Pictures or videos. They stay on this device.</p>
+              <div class="empty-actions">
+                <button type="button" class="btn btn-chalk" data-action="add"><i data-lucide="plus"></i>Add media</button>
+                <button type="button" class="btn btn-soft" data-action="samples"><i data-lucide="sparkles"></i>Try the sample set</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-foot" id="stageFoot">
+          <div class="stage-actions">
+            <button type="button" class="btn btn-chalk" id="shuffle"><i data-lucide="shuffle"></i>Shuffle</button>
+            <button type="button" class="btn btn-soft" data-action="add"><i data-lucide="plus"></i>Add media</button>
+          </div>
+          <p class="hint" id="hint">Click a box to resize or remove it. Drag one box onto another to swap.</p>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </section>
+
+      <aside class="panel" aria-label="Settings">
+        <div class="seg tabs" id="tabs" role="tablist" aria-label="Settings">
+          <span class="seg-thumb" aria-hidden="true"></span>
+          <button type="button" role="tab" id="tab-pictures" aria-controls="pane-pictures" data-value="pictures" aria-selected="true"><i data-lucide="images"></i>Pictures</button>
+          <button type="button" role="tab" id="tab-words" aria-controls="pane-words" data-value="words" aria-selected="false" tabindex="-1"><i data-lucide="type"></i>Words</button>
+          <button type="button" role="tab" id="tab-style" aria-controls="pane-style" data-value="style" aria-selected="false" tabindex="-1"><i data-lucide="sliders-horizontal"></i>Style</button>
+          <button type="button" role="tab" id="tab-motion" aria-controls="pane-motion" data-value="motion" aria-selected="false" tabindex="-1"><i data-lucide="clapperboard"></i>Motion</button>
+        </div>
+
+        <div class="panel-body">
+          <!-- Pictures -->
+          <section class="pane" id="pane-pictures" role="tabpanel" aria-labelledby="tab-pictures">
+            <div class="row row-head">
+              <div>
+                <h2 class="row-title">Your pictures and videos</h2>
+                <p class="row-sub" id="picCount">None yet</p>
+              </div>
+              <button type="button" class="btn-square" data-action="add" aria-label="Add pictures or videos"><i data-lucide="plus"></i></button>
+            </div>
+            <p class="field-help lib-help" id="libHelp">Tap one to put it in the grid or take it out.</p>
+            <div class="thumbs" id="thumbs"></div>
+            <div class="pane-actions">
+              <button type="button" class="btn btn-ghost" data-action="samples"><i data-lucide="sparkles"></i>Add the sample set</button>
+              <button type="button" class="btn btn-ghost" id="clearAll"><i data-lucide="trash-2"></i><span>Remove all</span></button>
+            </div>
+          </section>
+
+          <!-- Words -->
+          <section class="pane" id="pane-words" role="tabpanel" aria-labelledby="tab-words" hidden>
+            <div class="group">
+              <div class="row">
+                <div>
+                  <h2 class="row-title" id="titleLbl">Title box</h2>
+                  <p class="row-sub" id="titleState">On</p>
+                </div>
+                <button type="button" class="switch" id="titleOn" role="switch" aria-checked="true" aria-labelledby="titleLbl"></button>
+              </div>
+              <div class="field-wrap" id="titleFields">
+                <label class="field">
+                  <span class="field-label">Title <span class="field-count mono" id="titleCount">0/60</span></span>
+                  <input type="text" id="titleText" maxlength="60" placeholder="Brand refresh, 2026" autocomplete="off">
+                </label>
+                <div class="field-label">Box colour</div>
+                <div class="swatches" id="titleColours" role="radiogroup" aria-label="Title box colour"></div>
+              </div>
+            </div>
+
+            <div class="group">
+              <div class="row">
+                <div>
+                  <h2 class="row-title" id="numLbl">Number box</h2>
+                  <p class="row-sub" id="numState">On</p>
+                </div>
+                <button type="button" class="switch" id="numOn" role="switch" aria-checked="true" aria-labelledby="numLbl"></button>
+              </div>
+              <div class="field-wrap" id="numFields">
+                <div class="field-pair">
+                  <label class="field">
+                    <span class="field-label">Number</span>
+                    <input type="text" id="numValue" inputmode="numeric" maxlength="8" autocomplete="off">
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Label</span>
+                    <input type="text" id="numLabel" maxlength="24" placeholder="screens" autocomplete="off">
+                  </label>
+                </div>
+                <p class="field-help" id="numHelp">Left empty, the number counts your pictures.</p>
+                <div class="field-label">Box colour</div>
+                <div class="swatches" id="numColours" role="radiogroup" aria-label="Number box colour"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Style -->
+          <section class="pane" id="pane-style" role="tabpanel" aria-labelledby="tab-style" hidden>
+            <div class="slider-row">
+              <label class="slider-head" for="gap">Gap <output class="chip mono" id="gapOut" for="gap">24</output></label>
+              <input type="range" class="range" id="gap" min="0" max="64" step="2" value="24">
+            </div>
+            <div class="slider-row">
+              <label class="slider-head" for="radius">Corners <output class="chip mono" id="radiusOut" for="radius">28</output></label>
+              <input type="range" class="range" id="radius" min="0" max="96" step="2" value="28">
+            </div>
+
+            <div class="group group-bg">
+              <h2 class="row-title">Background</h2>
+              <div class="chips" id="bgKind" role="radiogroup" aria-label="Background type">
+                <button type="button" role="radio" data-value="colour" aria-checked="true">Colour</button>
+                <button type="button" role="radio" data-value="gradient" aria-checked="false">Gradient</button>
+                <button type="button" role="radio" data-value="grain" aria-checked="false">Grain</button>
+              </div>
+              <div class="swatches" id="bgColours" role="radiogroup" aria-label="Background colour"></div>
+              <div class="grads" id="bgGradients" role="radiogroup" aria-label="Background gradient" hidden></div>
+            </div>
+
+            <div class="size-note">
+              <span class="row-sub">Download size</span>
+              <span class="size-big" id="sizeBig">2160<span> × 2700</span></span>
+              <span class="row-sub" id="sizeName">Portrait post, twice the size for a sharp picture</span>
+            </div>
+          </section>
+
+          <!-- Motion -->
+          <section class="pane" id="pane-motion" role="tabpanel" aria-labelledby="tab-motion" hidden>
+            <p class="field-help motion-intro">Motion is for the video download. Pictures stay still.</p>
+            <div class="row row-line">
+              <div>
+                <h2 class="row-title" id="mBuildLbl">Build in</h2>
+                <p class="row-sub">Boxes settle in one by one</p>
+              </div>
+              <button type="button" class="switch" data-motion="build" role="switch" aria-checked="true" aria-labelledby="mBuildLbl"></button>
+            </div>
+            <div class="row row-line">
+              <div>
+                <h2 class="row-title" id="mZoomLbl">Slow zoom</h2>
+                <p class="row-sub">Pictures drift in their boxes</p>
+              </div>
+              <button type="button" class="switch" data-motion="zoom" role="switch" aria-checked="true" aria-labelledby="mZoomLbl"></button>
+            </div>
+            <div class="row row-line">
+              <div>
+                <h2 class="row-title" id="mShuffleLbl">Shuffle loop</h2>
+                <p class="row-sub">Glides through two layouts and back</p>
+              </div>
+              <button type="button" class="switch" data-motion="shuffle" role="switch" aria-checked="false" aria-labelledby="mShuffleLbl"></button>
+            </div>
+            <div class="row row-line">
+              <div>
+                <h2 class="row-title" id="mVideosLbl">Videos play</h2>
+                <p class="row-sub">Video boxes play, without sound</p>
+              </div>
+              <button type="button" class="switch" data-motion="videos" role="switch" aria-checked="true" aria-labelledby="mVideosLbl"></button>
+            </div>
+
+            <div class="group group-length">
+              <h2 class="row-title">Length</h2>
+              <div class="chips chips-4" id="mLength" role="radiogroup" aria-label="Video length">
+                <button type="button" role="radio" data-value="6" aria-checked="false"><span class="mono">6</span> s</button>
+                <button type="button" role="radio" data-value="8" aria-checked="true"><span class="mono">8</span> s</button>
+                <button type="button" role="radio" data-value="12" aria-checked="false"><span class="mono">12</span> s</button>
+                <button type="button" role="radio" data-value="15" aria-checked="false"><span class="mono">15</span> s</button>
+              </div>
+            </div>
+
+            <div class="motion-actions">
+              <button type="button" class="btn btn-soft" id="mPreview"><i data-lucide="play"></i><span>Play preview</span></button>
+              <button type="button" class="btn btn-chalk" id="mDownload"><i data-lucide="download"></i>Download video</button>
+            </div>
+            <p class="field-help" id="mNote">Recording runs in real time. Keep this tab open until it's done.</p>
+          </section>
+        </div>
+      </aside>
+    </main>
+
+    <div class="drop-veil" id="dropVeil" aria-hidden="true">
+      <div class="drop-veil-inner"><i data-lucide="image-plus"></i><span>Drop to add pictures or videos</span></div>
+    </div>
+    <input type="file" id="fileInput" accept="image/*,video/*" multiple hidden>
+    <p class="sr-only" id="live" aria-live="assertive"></p>
+  </div>
+</body>
+</html>
